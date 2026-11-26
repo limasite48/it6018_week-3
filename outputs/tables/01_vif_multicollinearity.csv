@@ -1,0 +1,6 @@
+feature,r_squared,vif
+log_amount,0.889,9.01
+night_tx,0.8205,5.57
+new_payee,0.9242,13.2
+tx_count_1h,0.6642,2.98
+risk_score,0.9771,43.68

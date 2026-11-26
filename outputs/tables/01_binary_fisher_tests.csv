@@ -1,0 +1,3 @@
+feature,legit_0,fraud_0,legit_1,fraud_1,fraud_rate_when_1,fisher_p,haldane_or
+night_tx,48,2,6,4,0.4,0.005394,13.43
+new_payee,39,0,15,6,0.2857,0.001084,33.13

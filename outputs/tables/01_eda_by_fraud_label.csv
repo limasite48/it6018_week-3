@@ -1,0 +1,5 @@
+,amount_vnd,amount_vnd,amount_vnd,amount_vnd,amount_vnd,night_tx,night_tx,night_tx,night_tx,night_tx,new_payee,new_payee,new_payee,new_payee,new_payee,tx_count_1h,tx_count_1h,tx_count_1h,tx_count_1h,tx_count_1h,risk_score,risk_score,risk_score,risk_score,risk_score
+,mean,median,min,max,std,mean,median,min,max,std,mean,median,min,max,std,mean,median,min,max,std,mean,median,min,max,std
+fraud_label,,,,,,,,,,,,,,,,,,,,,,,,,
+0,2772256.185185185,2692359.0,231990,4990679,1625956.8551982527,0.1111111111111111,0.0,0,1,0.31722063428725766,0.2777777777777778,0.0,0,1,0.45210896443586523,2.4074074074074074,2.0,1,4,1.01903614316479,31.02037037037037,31.7,11.0,59.8,12.419770903450669
+1,14963039.333333334,13764209.0,10278513,21312509,4077246.1806117455,0.6666666666666666,1.0,0,1,0.5163977794943223,1.0,1.0,1,1,0.0,7.666666666666667,8.0,5,9,1.5055453054181618,83.83333333333333,82.5,74.5,94.5,7.865536642001402

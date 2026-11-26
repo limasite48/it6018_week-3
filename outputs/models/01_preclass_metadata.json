@@ -1,0 +1,23 @@
+{
+  "train_size": 40,
+  "train_positives": 4,
+  "train_fraud_rate": 0.1,
+  "val_size": 20,
+  "val_positives": 2,
+  "val_fraud_rate": 0.1,
+  "cv_folds": 60,
+  "bootstrap_iterations": 500,
+  "environment": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "random_seed": "42"
+  }
+}

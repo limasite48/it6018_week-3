@@ -1,0 +1,6 @@
+feature,coef_with_risk,odds_ratio_per_1sd,ci95_low,ci95_high,coef_without_risk
+log_amount,0.9158,2.5,0.6609,1.0695,1.1815
+night_tx,0.4282,1.53,-0.031,0.8447,0.6597
+new_payee,0.4754,1.61,0.2857,0.6642,0.7645
+tx_count_1h,1.2561,3.51,0.9366,1.4744,1.5483
+risk_score,1.0751,2.93,0.9235,1.1617,

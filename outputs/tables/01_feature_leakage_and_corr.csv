@@ -1,0 +1,7 @@
+feature,point_biserial_r,spearman_r,mann_whitney_p,single_feature_pr_auc
+amount_vnd,0.8845,0.5197,0.0,1.0
+tx_count_1h,0.8321,0.534,4.3e-05,1.0
+log_amount,0.5584,0.5197,0.0,1.0
+risk_score,0.7998,0.5197,6.9e-05,1.0
+night_tx,0.4472,0.4472,0.000635,0.3
+new_payee,0.4543,0.4543,0.000512,0.2857

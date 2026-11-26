@@ -1,0 +1,41 @@
+{
+  "n_rows": 60,
+  "n_cols": 9,
+  "fraud_count": 6,
+  "legit_count": 54,
+  "fraud_rate": 0.1,
+  "missing_counts": {
+    "tx_id": 0,
+    "src_account": 0,
+    "dst_account": 0,
+    "amount_vnd": 0,
+    "night_tx": 0,
+    "new_payee": 0,
+    "tx_count_1h": 0,
+    "risk_score": 0,
+    "fraud_label": 0
+  },
+  "duplicate_tx_ids": 0,
+  "duplicate_rows": 0,
+  "unique_src_accounts": 27,
+  "unique_dst_accounts": 27,
+  "unique_total_accounts": 30,
+  "fraud_src_accounts": [
+    "AC08",
+    "AC12",
+    "AC15",
+    "AC18",
+    "AC29",
+    "AC30"
+  ],
+  "fraud_dst_accounts": [
+    "AC07",
+    "AC19",
+    "AC24",
+    "AC27",
+    "AC28"
+  ],
+  "fraud_risk_score_min": 74.5,
+  "legit_risk_score_max": 59.8,
+  "risk_score_perfectly_separates_preclass": true
+}

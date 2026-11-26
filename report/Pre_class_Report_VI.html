@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT6018 - Pre-class Chương 3 | Nhóm N08</title>
+  <style>
+    :root {
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --rule: #111827;
+      --bg-soft: #f9fafb;
+      --accent: #1e3a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", "Noto Serif", Georgia, serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      font-size: 15.5px;
+    }
+
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .cover {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .cover .uni {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .cover .school {
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .cover .course {
+      font-size: 0.96rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .cover h1 {
+      font-size: 1.48rem;
+      line-height: 1.32;
+      margin: 1.2rem 0 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .cover .group-info {
+      font-size: 0.98rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .cover-rule {
+      border: none;
+      border-top: 1.5px solid var(--rule);
+      margin: 1rem 0 1.2rem;
+    }
+
+    .abstract-box {
+      text-align: justify;
+      margin: 0 0.5rem 1.5rem;
+    }
+
+    .abstract-box h2 {
+      text-align: center;
+      font-size: 1.08rem;
+      margin: 0 0 0.5rem;
+      border: none;
+    }
+
+    .section-title-center {
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 1.4rem 0 0.6rem;
+    }
+
+    .cover-footer {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2.sec {
+      font-size: 1.22rem;
+      margin-top: 2rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    h3.subsec {
+      font-size: 1.05rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .prompt-quote {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0.2rem 0 0.9rem 1.2rem;
+      font-size: 0.94rem;
+    }
+
+    p {
+      text-align: justify;
+      margin: 0.55rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.7rem 0 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      caption-side: top;
+      font-size: 0.92rem;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+
+    thead tr {
+      border-top: 1.5px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    tbody tr:last-child {
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    th,
+    td {
+      padding: 0.38rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.ctr,
+    th.ctr {
+      text-align: center;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    table.compact {
+      font-size: 0.84rem;
+    }
+
+    table.compact th,
+    table.compact td {
+      padding: 0.35rem 0.38rem;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f3f4f6;
+      padding: 0.05rem 0.25rem;
+      border-radius: 3px;
+    }
+
+    figure {
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+    }
+
+    figcaption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      text-align: center;
+    }
+
+    .workflow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 1rem 0;
+      padding: 0.9rem 0.6rem;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .wf-box {
+      background: #ffffff;
+      border: 1.2px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.82rem;
+      text-align: center;
+      min-width: 128px;
+    }
+
+    .wf-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .wf-arrow {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .wf-feedback {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      padding-top: 0.4rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .cover-footer {
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="running-header">
+    <span>IT6018 - Pre-class Chương 3</span>
+    <span>Nhóm N08</span>
+  </div>
+
+  <section class="cover">
+    <div class="uni">ĐẠI HỌC BÁCH KHOA HÀ NỘI</div>
+    <div class="school">TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG</div>
+    <div class="course">IT6018 - Công nghệ tài chính và kinh tế toàn cầu</div>
+    <div class="course">Báo cáo Pre-class - Chương 3: Ứng dụng Học máy trong lĩnh vực tài chính</div>
+
+    <h1>
+      PHÁT HIỆN GIAN LẬN GIAO DỊCH:<br />
+      EDA, RỦI RO LEAKAGE VÀ CHIẾN LƯỢC ĐÁNH GIÁ
+    </h1>
+
+    <div class="group-info">
+      <strong>Nhóm N08 - Chủ đề B</strong><br />
+      Giảng viên: TS. Bùi Quốc Trung
+    </div>
+
+    <hr class="cover-rule" />
+
+    <div class="abstract-box">
+      <h2>Tóm tắt</h2>
+      <p>
+        Báo cáo này giải quyết bài toán xếp hạng các giao dịch cần ưu tiên điều tra trong bối cảnh nhãn gian lận hiếm,
+        dựa trên tập dữ liệu mô phỏng <code>B_transactions_Pre_class.csv</code> (60 giao dịch, trong đó có 6 giao dịch
+        gian lận). Nhóm tiến hành phân tích khám phá dữ liệu (EDA), kiểm định thống kê, đánh giá đa cộng tuyến (VIF) và
+        kiểm tra nguy cơ rò rỉ dữ liệu (<em>leakage</em>), sau đó xây dựng mô hình baseline
+        <code>LogisticRegression</code> cùng hai mô hình phi tuyến (<code>RandomForest</code> và <code>LightGBM</code>),
+        xử lý mất cân bằng bằng <code>class_weight="balanced"</code> chỉ trên tập huấn luyện và giữ nguyên tỷ lệ gian
+        lận gốc (10%) trên tập kiểm định. Các mô hình học máy đều đạt PR-AUC = 1,00 ngay cả khi loại bỏ
+        <code>risk_score</code>, do <code>amount_vnd</code> và <code>tx_count_1h</code> tự phân tách hoàn toàn hai lớp
+        trên mẫu mô phỏng nhỏ này. Vì vậy, nhóm tiếp tục thực hiện ablation phép biến đổi
+        <code>log(1 + amount_vnd)</code>, ước lượng khoảng tin cậy bootstrap cho trọng số mô hình, thiết lập hàm chi phí
+        tương đối và đề xuất quy trình vận hành cùng giới hạn của mã tài khoản.
+      </p>
+    </div>
+
+    <div class="section-title-center">Thành viên và phân công</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="ctr" style="width: 6%;">STT</th>
+          <th style="width: 24%;">Họ và tên</th>
+          <th style="width: 15%;">MSSV</th>
+          <th style="width: 55%;">Phần phụ trách</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ctr">1</td>
+          <td>Nguyễn Công Thịnh</td>
+          <td>20262134M</td>
+          <td>Nhóm trưởng; viết tóm tắt; rà soát và tổng hợp báo cáo.</td>
+        </tr>
+        <tr>
+          <td class="ctr">2</td>
+          <td>Nguyễn Văn Nam</td>
+          <td>20262373M</td>
+          <td>Khám phá dữ liệu (EDA), từ điển dữ liệu và trực quan hóa.</td>
+        </tr>
+        <tr>
+          <td class="ctr">3</td>
+          <td>Nguyễn Đức Thắng</td>
+          <td>20261108M</td>
+          <td>Kiểm tra nhãn hiếm, đa cộng tuyến (VIF) và rủi ro leakage.</td>
+        </tr>
+        <tr>
+          <td class="ctr">4</td>
+          <td>Phạm Hữu Ngân</td>
+          <td>20252041M</td>
+          <td>Baseline Logistic Regression, xử lý mất cân bằng và bootstrap.</td>
+        </tr>
+        <tr>
+          <td class="ctr">5</td>
+          <td>Phạm Đàm Quân</td>
+          <td>20252609M</td>
+          <td>Mô hình phi tuyến (Random Forest, LightGBM) và ablation số tiền.</td>
+        </tr>
+        <tr>
+          <td class="ctr">6</td>
+          <td>Trần Minh Vương</td>
+          <td>20252023M</td>
+          <td>Chi phí tương đối, lựa chọn metric và ngưỡng vận hành.</td>
+        </tr>
+        <tr>
+          <td class="ctr">7</td>
+          <td>Từ Minh Tú</td>
+          <td>20252734M</td>
+          <td>Sơ đồ luồng xử lý, giới hạn ID tài khoản và mã nguồn thực nghiệm.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cover-footer">Hà Nội, ngày 26 tháng 11 năm 2026</div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <h2 class="sec">1. EDA, nhãn hiếm và rủi ro leakage</h2>
+  <div class="prompt-quote">
+    Đo tỷ lệ gian lận, phân phối số tiền giao dịch, điểm rủi ro và các đặc trưng khác; kiểm tra nhãn hiếm và khả năng rò
+    rỉ dữ liệu. Giải thích vì sao accuracy không đủ.
+  </div>
+
+  <h3 class="subsec">1.1 Tổng quan và từ điển dữ liệu</h3>
+  <p>
+    Tập dữ liệu <code>B_transactions_Pre_class.csv</code> gồm <strong>60 dòng</strong> và <strong>9 cột</strong>, không
+    có giá trị thiếu và không có mã giao dịch trùng lặp. Đây là dữ liệu mô phỏng phục vụ học tập, không sử dụng cho
+    quyết định tài chính thực tế; toàn bộ tệp dữ liệu gốc được giữ nguyên vẹn. Bảng 1 trình bày mô tả chi tiết từng
+    trường dữ liệu.
+  </p>
+
+  <table>
+    <caption><strong>Bảng 1:</strong> Từ điển dữ liệu của <code>B_transactions_Pre_class.csv</code>.</caption>
+    <thead>
+      <tr>
+        <th>Cột</th>
+        <th>Kiểu dữ liệu</th>
+        <th>Diễn giải</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tx_id</code></td>
+        <td>Định danh</td>
+        <td>Mã giao dịch duy nhất (<code>B001</code>-<code>B060</code>).</td>
+      </tr>
+      <tr>
+        <td><code>src_account</code></td>
+        <td>Định danh</td>
+        <td>Tài khoản gửi tiền; gồm 27 tài khoản khác nhau (<code>AC01</code>-<code>AC30</code>).</td>
+      </tr>
+      <tr>
+        <td><code>dst_account</code></td>
+        <td>Định danh</td>
+        <td>Tài khoản nhận tiền; gồm 27 tài khoản khác nhau.</td>
+      </tr>
+      <tr>
+        <td><code>amount_vnd</code></td>
+        <td>Định lượng</td>
+        <td>Giá trị giao dịch, tính bằng đồng (VND).</td>
+      </tr>
+      <tr>
+        <td><code>night_tx</code></td>
+        <td>Nhị phân</td>
+        <td><code>1</code> nếu giao dịch thực hiện vào ban đêm, <code>0</code> nếu ban ngày.</td>
+      </tr>
+      <tr>
+        <td><code>new_payee</code></td>
+        <td>Nhị phân</td>
+        <td><code>1</code> nếu người nhận là payee mới, <code>0</code> nếu đã từng giao dịch.</td>
+      </tr>
+      <tr>
+        <td><code>tx_count_1h</code></td>
+        <td>Đếm</td>
+        <td>Tần suất giao dịch trong 1 giờ gần nhất (1-9 giao dịch).</td>
+      </tr>
+      <tr>
+        <td><code>risk_score</code></td>
+        <td>Định lượng</td>
+        <td>Điểm rủi ro tiền xử lý (11,0-94,5); chưa rõ thời điểm và công thức tính.</td>
+      </tr>
+      <tr>
+        <td><code>fraud_label</code></td>
+        <td>Nhị phân (mục tiêu)</td>
+        <td><strong><code>1</code> nếu giao dịch là gian lận, <code>0</code> nếu hợp lệ.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsec">1.2 Tỷ lệ gian lận và phân phối các đặc trưng</h3>
+  <p>
+    Trong 60 giao dịch, chỉ có <strong>6 giao dịch gian lận (10,0%)</strong> và 54 giao dịch hợp lệ (90,0%). Hình 1 cho
+    thấy phân phối giá trị giao dịch (<code>amount_vnd</code>) lệch phải mạnh (độ lệch <code>skew = 2,46</code>): nhóm
+    hợp lệ tập trung từ 231.990 đến 4.990.679 VND (trung bình 2.772.256 VND), trong khi nhóm gian lận nằm hoàn toàn từ
+    10.278.513 đến 21.312.509 VND (trung bình 14.963.039 VND). Tương tự, <code>tx_count_1h</code> tách thành hai miền
+    rời nhau (1-4 ở nhóm hợp lệ so với 5-9 ở nhóm gian lận), còn các giao dịch gian lận tập trung cao ở phân khúc
+    <code>night_tx = 1</code> (4/6 ca) và <code>new_payee = 1</code> (6/6 ca).
+  </p>
+
+  <figure>
+    <img src="../outputs/figures/01_eda_distributions.png" alt="Phân phối các đặc trưng EDA" />
+    <figcaption><strong>Hình 1:</strong> Phân phối số tiền giao dịch, điểm rủi ro theo nhãn, tần suất 1 giờ và tỷ lệ
+      gian lận theo phân khúc ban đêm / người nhận mới.</figcaption>
+  </figure>
+
+  <h3 class="subsec">1.3 Nhãn hiếm và nguy cơ rò rỉ dữ liệu (leakage)</h3>
+  <p>
+    Ba đặc trưng <code>amount_vnd</code> (và <code>log_amount</code>), <code>tx_count_1h</code> và
+    <code>risk_score</code> đều đạt <strong>PR-AUC đơn biến = 1,00</strong>. Cụ thể, mọi giao dịch gian lận có
+    <code>risk_score &ge; 74,5</code>, trong khi mọi giao dịch hợp lệ chỉ đạt tối đa <code>59,8</code> (khoảng cách 14,7
+    điểm). Mức phân tách tuyệt đối này phản ánh tính chất dữ liệu mô phỏng kích thước nhỏ (chỉ 6 ca dương) hơn là năng
+    lực tổng quát hóa ngoài thực tế. Đặc biệt, vì chưa xác minh được <code>risk_score</code> có sử dụng thông tin hậu
+    kiểm hoặc chính bộ luật gán nhãn hay không, việc đưa trực tiếp biến này vào mô hình tiềm ẩn nguy cơ <em>target
+      leakage</em>. Do đó, toàn bộ quá trình đánh giá mô hình được thực hiện song song trên hai kịch bản:
+    <strong>có</strong> và <strong>không có</strong> <code>risk_score</code>.
+  </p>
+
+  <h3 class="subsec">1.4 Quan hệ giữa các biến và hiện tượng đa cộng tuyến</h3>
+  <p>
+    Hình 2 và Bảng 2 tổng hợp mối liên hệ giữa các đặc trưng với nhãn mục tiêu. Các biến định lượng
+    <code>log_amount</code>, <code>tx_count_1h</code> và <code>risk_score</code> đều khác biệt có ý nghĩa thống kê giữa
+    hai lớp (kiểm định Mann-Whitney U, <em>p</em> &lt; 0,001). Ở nhóm nhị phân (Bảng 2), kiểm định Fisher cho thấy tỷ lệ
+    gian lận ở nhóm <code>night_tx = 1</code> cao gấp 10 lần ban ngày (40,0% so với 4,0%; <em>p</em> = 0,0054; Haldane
+    OR = 13,43), và nhóm <code>new_payee = 1</code> đạt 28,6% so với 0% ở người nhận quen (<em>p</em> = 0,0011; Haldane
+    OR = 33,13).
+  </p>
+  <p>
+    Đáng chú ý, phân tích đa cộng tuyến (Bảng 3) cho thấy <code>risk_score</code> có hệ số <strong>R&sup2; =
+      0,9771</strong> và <strong>VIF = 43,68</strong> khi hồi quy theo các biến còn lại. Điều này chứng tỏ
+    <code>risk_score</code> gần như là tổ hợp tuyến tính của số tiền, trạng thái ban đêm, người nhận mới và tần suất
+    giao dịch; việc loại bỏ <code>risk_score</code> không làm suy giảm thông tin dự báo của mô hình.
+  </p>
+
+  <figure>
+    <img src="../outputs/figures/02_correlation_heatmap.png" alt="Ma trận tương quan Pearson" style="max-width: 72%;" />
+    <figcaption><strong>Hình 2:</strong> Ma trận tương quan Pearson giữa các đặc trưng định lượng và nhãn
+      <code>fraud_label</code> (n = 60).
+    </figcaption>
+  </figure>
+
+  <table>
+    <caption><strong>Bảng 2:</strong> Kiểm định Fisher và Odds Ratio (hiệu chỉnh Haldane) cho các biến nhị phân.
+    </caption>
+    <thead>
+      <tr>
+        <th>Biến</th>
+        <th class="num">Hợp lệ (0 / 1)</th>
+        <th class="num">Gian lận (0 / 1)</th>
+        <th class="num">Tỷ lệ gian lận khi = 1</th>
+        <th class="num">Fisher <em>p</em></th>
+        <th class="num">Haldane OR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>night_tx</code></td>
+        <td class="num">48 / 6</td>
+        <td class="num">2 / 4</td>
+        <td class="num">40,00%</td>
+        <td class="num">0,0054</td>
+        <td class="num">13,43</td>
+      </tr>
+      <tr>
+        <td><code>new_payee</code></td>
+        <td class="num">39 / 15</td>
+        <td class="num">0 / 6</td>
+        <td class="num">28,57%</td>
+        <td class="num">0,0011</td>
+        <td class="num">33,13</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption><strong>Bảng 3:</strong> Hệ số R&sup2; và hệ số phóng đại phương sai (VIF) kiểm tra đa cộng tuyến.
+    </caption>
+    <thead>
+      <tr>
+        <th>Chỉ số</th>
+        <th class="num"><code>log_amount</code></th>
+        <th class="num"><code>night_tx</code></th>
+        <th class="num"><code>new_payee</code></th>
+        <th class="num"><code>tx_count_1h</code></th>
+        <th class="num"><code>risk_score</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>R&sup2;</td>
+        <td class="num">0,8890</td>
+        <td class="num">0,8205</td>
+        <td class="num">0,9242</td>
+        <td class="num">0,6642</td>
+        <td class="num">0,9771</td>
+      </tr>
+      <tr>
+        <td>VIF</td>
+        <td class="num">9,01</td>
+        <td class="num">5,57</td>
+        <td class="num">13,20</td>
+        <td class="num">2,98</td>
+        <td class="num">43,68</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsec">1.5 Vì sao chỉ số Accuracy không đủ</h3>
+  <p>
+    Với tỷ lệ gian lận 10% (và thường thấp hơn 1% trong hệ thống thanh toán thực tế), một mô hình ngây thơ luôn dự đoán
+    "hợp lệ" vẫn đạt <strong>accuracy = 90,0%</strong> nhưng bỏ sót toàn bộ giao dịch gian lận
+    (<code>Recall = 0</code>). Accuracy đánh đồng chi phí của hai loại sai lầm và không phản ánh năng lực phát hiện lớp
+    thiểu số.
+  </p>
+
+  <!-- SECTION 2 -->
+  <h2 class="sec">2. Baseline, mô hình phi tuyến và mất cân bằng</h2>
+  <div class="prompt-quote">
+    Thiết lập baseline Logistic Regression; đề xuất mô hình phi tuyến. Mô tả cách xử lý mất cân bằng lớp trong tập huấn
+    luyện và giữ nguyên tỷ lệ prevalence ở tập kiểm định.
+  </div>
+
+  <h3 class="subsec">2.1 Đặc trưng, biến mục tiêu và lựa chọn mô hình</h3>
+  <p>
+    Biến mục tiêu là <code>fraud_label</code>; tập đặc trưng đầu vào gồm <code>log_amount = log(1 + amount_vnd)</code>,
+    <code>night_tx</code>, <code>new_payee</code>, <code>tx_count_1h</code> và <code>risk_score</code> (loại bỏ
+    <code>tx_id</code>, <code>src_account</code> và <code>dst_account</code>). Nhóm so sánh bốn mô hình: (1)
+    <code>DummyClassifier</code> dự đoán theo xác suất tiên nghiệm làm mức sàn; (2) <code>LogisticRegression</code> kết
+    hợp <code>StandardScaler</code> làm baseline tuyến tính nhờ tính diễn giải cao; (3)
+    <code>RandomForestClassifier</code> và (4) <code>LGBMClassifier</code> làm hai đại diện phi tuyến để sẵn sàng nắm
+    bắt các tương tác phức tạp (ví dụ: giao dịch ban đêm + người nhận mới + tần suất cao) khi dữ liệu mở rộng ở giai
+    đoạn sau.
+  </p>
+  <p>
+    <strong>Lý do biến đổi <code>log(1 + amount_vnd)</code>:</strong> Trong các biến đầu vào, <code>amount_vnd</code> là
+    biến duy nhất không có cận trên tự nhiên. Phép biến đổi log giúp nén phần đuôi lệch phải, tránh việc các giao dịch
+    hợp lệ có giá trị lớn ngoài miền quan sát bị đẩy xác suất dự đoán về sát 1.
+  </p>
+
+  <h3 class="subsec">2.2 Xử lý mất cân bằng và chia dữ liệu chống rò rỉ</h3>
+  <p>
+    Nhóm sử dụng tham số <code>class_weight="balanced"</code> trong hàm mất mát của mô hình (phạt sai số trên lớp gian
+    lận nặng gấp khoảng 9 lần lớp hợp lệ) thay vì nhân bản mẫu thiểu số, nhằm tránh quá khớp trên 6 quan sát dương. Toàn
+    bộ phép chuẩn hóa (<code>StandardScaler</code>) và huấn luyện được đóng gói trong <code>Pipeline</code> để chỉ học
+    trên tập train. Dữ liệu được chia phân tầng theo tỷ lệ 2/3 - 1/3 (<code>seed = 42</code>): <strong>40 mẫu
+      train</strong> (4 gian lận, 10,0%) và <strong>20 mẫu validation</strong> (2 gian lận, giữ nguyên tỷ lệ gốc
+    <strong>10,0%</strong>). Ngoài ra, để đánh giá độ ổn định trên cỡ mẫu nhỏ, nhóm thực hiện kiểm định chéo lặp
+    <strong>Repeated Stratified 3-fold &times; 20 lần (60 fold)</strong>.
+  </p>
+
+  <h3 class="subsec">2.3 Kết quả thực nghiệm và Ablation biến số tiền</h3>
+  <p>
+    Bảng 4 cho thấy mô hình sàn <code>Dummy</code> chỉ đạt PR-AUC = 0,1000 và bỏ sót cả 2 ca gian lận trên tập
+    validation. Ngược lại, cả <code>LogisticRegression</code>, <code>RandomForest</code> và <code>LightGBM</code> đều
+    đạt <strong>PR-AUC = 1,0000</strong> và <strong>Recall@Top-10% = 1,0000</strong> trên cả tập validation lẫn trung
+    bình 60 fold, kể cả khi loại bỏ <code>risk_score</code> (Hình 3).
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 4:</strong> So sánh hiệu năng trên tập validation (n = 20) và kiểm định chéo 60 fold.
+    </caption>
+    <thead>
+      <tr>
+        <th class="nowrap">Tập đặc trưng</th>
+        <th class="nowrap">Mô hình</th>
+        <th class="num nowrap">Val PR-AUC</th>
+        <th class="num nowrap">Val Recall@10%</th>
+        <th class="ctr nowrap">TP / FP / FN / TN</th>
+        <th class="num nowrap">CV-60 PR-AUC</th>
+        <th class="num nowrap">CV-60 Recall@10%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nowrap">Đầy đủ</td>
+        <td class="nowrap">Dummy (Mức sàn)</td>
+        <td class="num nowrap">0,1000</td>
+        <td class="num nowrap">0,0000</td>
+        <td class="ctr nowrap">0 / 0 / 2 / 18</td>
+        <td class="num nowrap">0,1000 &plusmn; 0,00</td>
+        <td class="num nowrap">0,1583</td>
+      </tr>
+      <tr>
+        <td class="nowrap">Đầy đủ</td>
+        <td class="nowrap">LogisticRegression (Baseline)</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="ctr nowrap">2 / 0 / 0 / 18</td>
+        <td class="num nowrap">1,0000 &plusmn; 0,00</td>
+        <td class="num nowrap">1,0000</td>
+      </tr>
+      <tr>
+        <td class="nowrap">Đầy đủ</td>
+        <td class="nowrap">RandomForest (Phi tuyến)</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="ctr nowrap">2 / 0 / 0 / 18</td>
+        <td class="num nowrap">1,0000 &plusmn; 0,00</td>
+        <td class="num nowrap">1,0000</td>
+      </tr>
+      <tr>
+        <td class="nowrap">Đầy đủ</td>
+        <td class="nowrap">LightGBM (Phi tuyến)</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="ctr nowrap">2 / 0 / 0 / 18</td>
+        <td class="num nowrap">1,0000 &plusmn; 0,00</td>
+        <td class="num nowrap">1,0000</td>
+      </tr>
+      <tr>
+        <td class="nowrap">Bỏ <code>risk_score</code></td>
+        <td class="nowrap">LogisticRegression (Baseline)</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="ctr nowrap">2 / 0 / 0 / 18</td>
+        <td class="num nowrap">1,0000 &plusmn; 0,00</td>
+        <td class="num nowrap">1,0000</td>
+      </tr>
+      <tr>
+        <td class="nowrap">Bỏ <code>risk_score</code></td>
+        <td class="nowrap">RandomForest (Phi tuyến)</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="ctr nowrap">2 / 0 / 0 / 18</td>
+        <td class="num nowrap">1,0000 &plusmn; 0,00</td>
+        <td class="num nowrap">1,0000</td>
+      </tr>
+      <tr>
+        <td class="nowrap">Bỏ <code>risk_score</code></td>
+        <td class="nowrap">LightGBM (Phi tuyến)</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="num nowrap">1,0000</td>
+        <td class="ctr nowrap">2 / 0 / 0 / 18</td>
+        <td class="num nowrap">1,0000 &plusmn; 0,00</td>
+        <td class="num nowrap">1,0000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Trong thí nghiệm ablation biến số tiền (Bảng 5), cả <code>amount_vnd</code> thô và <code>log_amount</code> đều đạt
+    PR-AUC = 1,0000. Tuy nhiên, khi thử nghiệm ngoại suy với một giao dịch bình thường trị giá <strong>50 triệu
+      VND</strong> (<code>night_tx = 0, new_payee = 0, tx_count_1h = 2, risk_score = 35</code>), mô hình dùng số tiền
+    thô gán xác suất gian lận lên tới <strong>0,9996</strong>, trong khi mô hình dùng <code>log_amount</code> chỉ trả về
+    <strong>0,0679</strong>. Kết quả này khẳng định tính ổn định vượt trội của phép biến đổi log khi gặp giao dịch giá
+    trị lớn ngoài miền dữ liệu huấn luyện.
+  </p>
+
+  <table>
+    <caption><strong>Bảng 5:</strong> Ablation biểu diễn biến số tiền và kiểm tra ngoại suy tại 50 triệu VND (mô hình
+      Logistic Regression).</caption>
+    <thead>
+      <tr>
+        <th>Biểu diễn số tiền</th>
+        <th class="num">CV-60 PR-AUC</th>
+        <th class="num">CV-60 Log-loss</th>
+        <th class="num">Xác suất dự đoán tại 50 triệu VND</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>amount_vnd</code> (thô)</td>
+        <td class="num">1,0000</td>
+        <td class="num">0,0275 &plusmn; 0,0130</td>
+        <td class="num">0,9996</td>
+      </tr>
+      <tr>
+        <td><code>log_amount = log(1 + x)</code></td>
+        <td class="num">1,0000</td>
+        <td class="num">0,0360 &plusmn; 0,0186</td>
+        <td class="num">0,0679</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../outputs/figures/03_baseline_pr_curve.png" alt="Đường cong Precision-Recall" style="max-width: 82%;" />
+    <figcaption><strong>Hình 3:</strong> Đường cong Precision-Recall trên tập validation (loại bỏ
+      <code>risk_score</code>, n<sub>val</sub> = 20). Ba mô hình học máy xếp hạng hoàn hảo nên chồng khít dọc biên
+      trên-phải.
+    </figcaption>
+  </figure>
+
+  <h3 class="subsec">2.4 Phân tích trọng số mô hình Logistic Regression</h3>
+  <p>
+    Bảng 6 trình bày các hệ số chuẩn hóa và khoảng tin cậy bootstrap 95% (500 lần lấy mẫu phân tầng). Tần suất giao dịch
+    <code>tx_count_1h</code> có tác động mạnh nhất (OR = 3,51 mỗi 1 SD), tiếp theo là <code>risk_score</code> và
+    <code>log_amount</code>. Khoảng tin cậy của <code>night_tx</code> chứa giá trị 0 ([&minus;0,0310; 0,8447]), cho thấy
+    tác động riêng lẻ của biến này chưa ổn định khi cỡ mẫu còn nhỏ. Khi loại bỏ <code>risk_score</code>, trọng số của
+    các biến còn lại đều tăng lên do tiếp nhận phần thông tin mà <code>risk_score</code> tổng hợp trước đó.
+  </p>
+
+  <table>
+    <caption><strong>Bảng 6:</strong> Trọng số chuẩn hóa của Logistic Regression (<em>C</em> = 1) và Bootstrap CI 95%
+      (500 lần).</caption>
+    <thead>
+      <tr>
+        <th>Đặc trưng</th>
+        <th class="num">Hệ số (đầy đủ)</th>
+        <th class="num">OR / 1 SD</th>
+        <th class="ctr">Bootstrap CI 95%</th>
+        <th class="num">Hệ số (bỏ <code>risk_score</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>log_amount</code></td>
+        <td class="num">0,9158</td>
+        <td class="num">2,50</td>
+        <td class="ctr">[0,6609 ; 1,0695]</td>
+        <td class="num">1,1815</td>
+      </tr>
+      <tr>
+        <td><code>night_tx</code></td>
+        <td class="num">0,4282</td>
+        <td class="num">1,53</td>
+        <td class="ctr">[&minus;0,0310 ; 0,8447]</td>
+        <td class="num">0,6597</td>
+      </tr>
+      <tr>
+        <td><code>new_payee</code></td>
+        <td class="num">0,4754</td>
+        <td class="num">1,61</td>
+        <td class="ctr">[0,2857 ; 0,6642]</td>
+        <td class="num">0,7645</td>
+      </tr>
+      <tr>
+        <td><code>tx_count_1h</code></td>
+        <td class="num">1,2561</td>
+        <td class="num">3,51</td>
+        <td class="ctr">[0,9366 ; 1,4744]</td>
+        <td class="num">1,5483</td>
+      </tr>
+      <tr>
+        <td><code>risk_score</code></td>
+        <td class="num">1,0751</td>
+        <td class="num">2,93</td>
+        <td class="ctr">[0,9235 ; 1,1617]</td>
+        <td class="num">&ndash;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 class="sec">3. Chi phí tương đối và thước đo đánh giá</h2>
+  <div class="prompt-quote">
+    Định nghĩa chi phí tương đối của việc bỏ sót gian lận và cảnh báo sai; lựa chọn thước đo xếp hạng (PR-AUC) cùng
+    thước đo tại ngưỡng vận hành.
+  </div>
+
+  <p>
+    <strong>Chi phí tương đối (giả định nghiệp vụ):</strong> Do tài liệu đề bài không quy định đơn giá cụ thể, nhóm
+    thiết lập giả định sát với thực tế vận hành ngân hàng số tại Việt Nam: chi phí bỏ sót một giao dịch gian lận
+    (<strong>False Negative - FN</strong>) ước tính khoảng <strong>15.000.000 VND</strong> (tương đương giá trị trung
+    bình 14,96 triệu VND của nhóm gian lận cộng chi phí bồi hoàn, uy tín), trong khi chi phí xử lý một cảnh báo sai
+    (<strong>False Positive - FP</strong>) khoảng <strong>150.000 VND</strong> (chi phí nhân sự thẩm định và ma sát trải
+    nghiệm khách hàng khi yêu cầu xác thực bổ sung). Tỷ lệ chi phí <strong>FN : FP là 100 : 1</strong>. Trên tập
+    validation (n = 20), mô hình <code>Dummy</code> gây thiệt hại kỳ vọng 30.000.000 VND (2 FN), trong khi các mô hình
+    học máy đạt 0 VND (TP = 2, FP = 0, FN = 0, TN = 18).
+  </p>
+  <p>
+    <strong>Thước đo xếp hạng và ngưỡng vận hành:</strong> Nhóm chọn <strong>PR-AUC</strong> làm thước đo xếp hạng chính
+    vì PR-AUC tập trung trực tiếp vào độ chính xác của lớp gian lận mà không bị thổi phồng bởi số lượng lớn True
+    Negative như ROC-AUC (mức ngẫu nhiên của PR-AUC bằng đúng tỷ lệ gian lận 0,10). Tại ngưỡng vận hành, nhóm sử dụng
+    <strong>Recall@Top-10%</strong> (tỷ lệ gian lận phát hiện được trong giới hạn năng lực điều tra 10% giao dịch có
+    điểm cao nhất) kết hợp <strong>Precision</strong>, <strong>Recall</strong> và <strong>Ma trận nhầm lẫn</strong> để
+    cân bằng giữa thiệt hại tài chính và tải công việc của điều tra viên.
+  </p>
+
+  <!-- SECTION 4 -->
+  <h2 class="sec">4. Sơ đồ luồng giao dịch và giới hạn của ID tài khoản</h2>
+  <div class="prompt-quote">
+    Chuẩn bị sơ đồ luồng giao dịch &rarr; chấm điểm &rarr; quyết định/điều tra. Nêu các giới hạn khi sử dụng mã tài
+    khoản (Account ID) làm đặc trưng.
+  </div>
+
+  <h3 class="subsec">4.1 Sơ đồ luồng xử lý giao dịch</h3>
+  <p>
+    Hình 4 mô tả quy trình vận hành khép kín: giao dịch phát sinh được trích xuất đặc trưng theo thời gian thực, đưa qua
+    mô hình học máy để tính điểm rủi ro, sau đó đi qua cổng quyết định phân ba nhánh theo ngưỡng và ngân sách cảnh báo
+    hằng ngày. Mọi quyết định và kết quả điều tra đều được ghi nhận vào nhật ký kiểm toán (<em>audit log</em>) cùng
+    phiên bản mô hình nhằm phục vụ truy vết và tái huấn luyện có kiểm soát.
+  </p>
+
+  <div class="workflow">
+    <div class="wf-box"><strong>1. Giao dịch</strong>Số tiền, ban đêm, payee mới, tần suất</div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-box"><strong>2. Đặc trưng</strong><code>log_amount</code>, tín hiệu mạng lưới</div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-box"><strong>3. Chấm điểm ML</strong>Xác suất gian lận <em>p</em></div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-box"><strong>4. Cổng quyết định</strong>Duyệt / OTP / Tạm giữ</div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-box"><strong>5. Điều tra &amp; Audit</strong>Hàng đợi SLA, xử lý khiếu nại</div>
+    <div class="wf-feedback">&circlearrowleft; Vòng phản hồi: Kết quả điều tra &amp; khiếu nại &rarr; Ghi nhận nhãn mới
+      &amp; phiên bản mô hình &rarr; Tái huấn luyện có kiểm soát</div>
+  </div>
+  <div style="text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem;">
+    <strong>Hình 4:</strong> Sơ đồ luồng Giao dịch &rarr; Chấm điểm &rarr; Quyết định/Điều tra kèm vòng phản hồi nhãn.
+  </div>
+
+  <h3 class="subsec">4.2 Giới hạn về kỹ thuật và vận hành của ID tài khoản</h3>
+  <p>
+    <strong>Về mặt kỹ thuật:</strong> Việc mã hóa trực tiếp <code>src_account</code> hoặc <code>dst_account</code> (ví
+    dụ dạng One-Hot cho 30 tài khoản trên 60 dòng) tạo ra ma trận thưa, khiến mô hình dễ học vẹt từng tài khoản cụ thể
+    thay vì học quy luật hành vi. Nghiêm trọng hơn, mô hình hoàn toàn thất bại trước các tài khoản mới mở hoặc tài khoản
+    trung gian (<em>cold-start</em>) chưa từng xuất hiện trong tập huấn luyện.
+  </p>
+  <p>
+    <strong>Về mặt vận hành và công bằng:</strong> Ghi nhớ ID tài khoản dễ dẫn đến quy kết sai kéo dài cho các tài khoản
+    từng là nạn nhân hoặc đóng vai trò trung gian (<em>vị trí trung tâm trong mạng lưới không đồng nghĩa với gian
+      lận</em>). Ngoài ra, nếu cùng một tài khoản xuất hiện ở cả tập train và tập validation, đánh giá ngoại suy sẽ bị
+    lạc quan giả tạo. Hướng khắc phục ở giai đoạn tiếp theo là thay thế ID thô bằng các đặc trưng hành vi đồ thị nhân
+    quả (bậc vào, bậc ra, số đối tác duy nhất) được tính toán nghiêm ngặt chỉ trên dữ liệu quá khứ của tập huấn luyện.
+  </p>
+
+  <hr style="border: none; border-top: 1px solid var(--border); margin-top: 2rem;" />
+  <p style="font-size: 0.86rem; color: var(--muted);">
+    <strong>Ghi chú:</strong> Labwork Pre-class được thực hiện bằng Python 3.14.6
+    (<code>scikit-learn 1.9.1</code>, <code>lightgbm 4.7.0</code>, <code>pandas 3.1.1</code>, <code>scipy 1.18.1</code>)
+    với <code>RANDOM_SEED = 42</code> cố định.
+  </p>
+
+</body>
+
+</html>
