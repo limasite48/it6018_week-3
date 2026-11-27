@@ -11,12 +11,14 @@ from typing import Any
 
 import lightgbm
 import matplotlib
-import networkx
+import networkx as nx
 import numpy as np
 import pandas as pd
 import scipy
+from scipy import stats
 import seaborn
 import sklearn
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.metrics import (
     average_precision_score,
     confusion_matrix,
@@ -45,7 +47,7 @@ def get_environment_versions() -> dict[str, str]:
         "scipy": scipy.__version__,
         "scikit-learn": sklearn.__version__,
         "lightgbm": lightgbm.__version__,
-        "networkx": networkx.__version__,
+        "networkx": nx.__version__,
         "matplotlib": matplotlib.__version__,
         "seaborn": seaborn.__version__,
         "random_seed": str(RANDOM_SEED),
@@ -115,3 +117,121 @@ def compute_expected_cost_vnd(
 ) -> float:
     """Compute total operational + fraud loss in VND under assumed unit costs."""
     return float(fp * cost_fp_vnd + fn * cost_fn_vnd)
+
+
+def add_transaction_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Add row-level transaction features with zero look-ahead bias."""
+    out = df.copy()
+    out["log_amount"] = np.log1p(out["amount_vnd"])
+    out["amount_per_tx_1h"] = out["amount_vnd"] / np.maximum(out["tx_count_1h"], 1)
+    out["night_x_new_payee"] = out["night_tx"] * out["new_payee"]
+    return out
+
+
+NETWORK_FEATURE_COLS = [
+    "src_out_degree",
+    "dst_in_degree",
+    "src_unique_counterparties",
+    "dst_unique_counterparties",
+    "dst_hist_fraud_rate",
+    "high_risk_flow_count",
+]
+
+
+class TrainingGraphFeatureTransformer(BaseEstimator, TransformerMixin):
+    """Leakage-free directed graph feature extractor fit strictly on training folds.
+
+    Note: High centrality/degree in a payment graph does NOT inherently imply
+    illicit activity (legitimate merchants, payrolls, and hubs also have high degree).
+    """
+
+    def __init__(self, feature_cols: list[str] | None = None, smoothing: float = 5.0) -> None:
+        self.feature_cols = feature_cols
+        self.smoothing = smoothing
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> TrainingGraphFeatureTransformer:
+        if y is None:
+            raise ValueError("TrainingGraphFeatureTransformer requires training labels y during fit.")
+
+        y_arr = np.asarray(y, dtype=float)
+        self.prior_fraud_rate_ = float(y_arr.mean()) if len(y_arr) > 0 else 0.0
+
+        graph = nx.DiGraph()
+        dst_total: dict[str, int] = {}
+        dst_fraud: dict[str, float] = {}
+
+        for (_, row), label in zip(X.iterrows(), y_arr):
+            src = str(row["src_account"])
+            dst = str(row["dst_account"])
+            if graph.has_edge(src, dst):
+                graph[src][dst]["tx_count"] += 1
+                graph[src][dst]["fraud_count"] += float(label)
+            else:
+                graph.add_edge(src, dst, tx_count=1, fraud_count=float(label))
+
+            dst_total[dst] = dst_total.get(dst, 0) + 1
+            dst_fraud[dst] = dst_fraud.get(dst, 0.0) + float(label)
+
+        self.src_out_degree_ = {
+            node: sum(data["tx_count"] for _, _, data in graph.out_edges(node, data=True))
+            for node in graph.nodes
+        }
+        self.dst_in_degree_ = {
+            node: sum(data["tx_count"] for _, _, data in graph.in_edges(node, data=True))
+            for node in graph.nodes
+        }
+        self.src_unique_counterparties_ = {node: int(graph.out_degree(node)) for node in graph.nodes}
+        self.dst_unique_counterparties_ = {node: int(graph.in_degree(node)) for node in graph.nodes}
+        self.dst_hist_fraud_rate_ = {
+            dst: (dst_fraud[dst] + self.smoothing * self.prior_fraud_rate_) / (dst_total[dst] + self.smoothing)
+            for dst in dst_total
+        }
+        self.high_risk_flow_count_ = {dst: int(dst_fraud[dst]) for dst in dst_total}
+        self.output_cols_ = list(self.feature_cols) if self.feature_cols is not None else list(X.columns)
+        return self
+
+    def transform(self, X: pd.DataFrame) -> np.ndarray:
+        df = X.copy()
+        src_series = df["src_account"].astype(str)
+        dst_series = df["dst_account"].astype(str)
+
+        df["src_out_degree"] = src_series.map(self.src_out_degree_).fillna(0.0)
+        df["dst_in_degree"] = dst_series.map(self.dst_in_degree_).fillna(0.0)
+        df["src_unique_counterparties"] = src_series.map(self.src_unique_counterparties_).fillna(0.0)
+        df["dst_unique_counterparties"] = dst_series.map(self.dst_unique_counterparties_).fillna(0.0)
+        df["dst_hist_fraud_rate"] = dst_series.map(self.dst_hist_fraud_rate_).fillna(self.prior_fraud_rate_)
+        df["high_risk_flow_count"] = dst_series.map(self.high_risk_flow_count_).fillna(0.0)
+
+        return df[self.output_cols_].to_numpy(dtype=float)
+
+
+def compute_psi(expected: np.ndarray, actual: np.ndarray, bins: int = 5) -> float:
+    """Compute Population Stability Index (PSI) using quantile bins from expected."""
+    exp = np.asarray(expected, dtype=float)
+    act = np.asarray(actual, dtype=float)
+    if len(exp) == 0 or len(act) == 0:
+        return 0.0
+
+    quantiles = np.linspace(0.0, 1.0, bins + 1)
+    edges = np.unique(np.quantile(exp, quantiles))
+    if len(edges) < 2:
+        return 0.0
+    edges[0] = -np.inf
+    edges[-1] = np.inf
+
+    exp_counts, _ = np.histogram(exp, bins=edges)
+    act_counts, _ = np.histogram(act, bins=edges)
+
+    eps = 1e-4
+    exp_pct = np.clip(exp_counts / max(len(exp), 1), eps, None)
+    act_pct = np.clip(act_counts / max(len(act), 1), eps, None)
+    exp_pct = exp_pct / exp_pct.sum()
+    act_pct = act_pct / act_pct.sum()
+
+    return float(np.sum((act_pct - exp_pct) * np.log(act_pct / exp_pct)))
+
+
+def compute_ks_drift(expected: np.ndarray, actual: np.ndarray) -> tuple[float, float]:
+    """Compute two-sample Kolmogorov-Smirnov statistic and p-value."""
+    res = stats.ks_2samp(np.asarray(expected, dtype=float), np.asarray(actual, dtype=float))
+    return float(res.statistic), float(res.pvalue)

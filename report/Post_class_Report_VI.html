@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT6018 - Post-class Chương 3 | Nhóm N08</title>
+  <style>
+    :root {
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --rule: #111827;
+      --bg-soft: #f9fafb;
+      --accent: #1e3a8a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Times New Roman", "Noto Serif", Georgia, serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      font-size: 15.5px;
+    }
+
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .cover { text-align: center; margin-bottom: 2.2rem; }
+    .cover .uni { font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em; text-transform: uppercase; }
+    .cover .school { font-weight: 700; font-size: 0.98rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .cover .course { font-size: 0.96rem; margin-bottom: 0.15rem; }
+    .cover h1 { font-size: 1.44rem; line-height: 1.32; margin: 1.2rem 0 0.7rem; text-transform: uppercase; font-weight: 700; }
+    .cover .group-info { font-size: 0.98rem; margin-bottom: 1.2rem; }
+    .cover-rule { border: none; border-top: 1.5px solid var(--rule); margin: 1rem 0 1.2rem; }
+
+    .abstract-box { text-align: justify; margin: 0 0.5rem 1.5rem; }
+    .abstract-box h2 { text-align: center; font-size: 1.08rem; margin: 0 0 0.5rem; border: none; }
+    .section-title-center { text-align: center; font-size: 1.08rem; font-weight: 700; margin: 1.4rem 0 0.6rem; }
+
+    .cover-footer {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2.sec { font-size: 1.22rem; margin-top: 2rem; margin-bottom: 0.4rem; color: var(--text); }
+    h3.subsec { font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.35rem; color: var(--text); }
+    .prompt-quote { font-style: italic; color: var(--muted); margin: 0.2rem 0 0.9rem 1.2rem; font-size: 0.94rem; }
+    p { text-align: justify; margin: 0.55rem 0; }
+
+    table { width: 100%; border-collapse: collapse; margin: 0.7rem 0 1.2rem; font-size: 0.9rem; }
+    caption { caption-side: top; font-size: 0.92rem; margin-bottom: 0.4rem; text-align: center; }
+    thead tr { border-top: 1.5px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    tbody tr:last-child { border-bottom: 1.5px solid var(--rule); }
+    th, td { padding: 0.38rem 0.5rem; text-align: left; vertical-align: top; }
+    th { font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.ctr, th.ctr { text-align: center; }
+    .nowrap { white-space: nowrap; }
+
+    table.compact { font-size: 0.84rem; }
+    table.compact th, table.compact td { padding: 0.35rem 0.38rem; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f3f4f6;
+      padding: 0.05rem 0.25rem;
+      border-radius: 3px;
+    }
+
+    figure { margin: 1.2rem 0; text-align: center; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--border); }
+    figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+
+    @media print {
+      body { padding: 0; max-width: 100%; }
+      .cover-footer { page-break-after: always; }
+      figure, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="running-header">
+    <span>IT6018 - Post-class Chương 3</span>
+    <span>Nhóm N08</span>
+  </div>
+
+  <section class="cover">
+    <div class="uni">ĐẠI HỌC BÁCH KHOA HÀ NỘI</div>
+    <div class="school">TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG</div>
+    <div class="course">IT6018 - Công nghệ tài chính và kinh tế toàn cầu</div>
+    <div class="course">Báo cáo Post-class - Chương 3: Ứng dụng Học máy trong lĩnh vực tài chính</div>
+
+    <h1>
+      KIỂM ĐỊNH ĐỘ BỀN VỮNG TRÊN HOLDOUT:<br />
+      PHÂN TÍCH PHÂN KHÚC, DỊCH CHUYỂN DỮ LIỆU (DRIFT) VÀ QUY TRÌNH KHIẾU NẠI
+    </h1>
+
+    <div class="group-info">
+      <strong>Nhóm N08 - Chủ đề B</strong><br />
+      Giảng viên: TS. Bùi Quốc Trung
+    </div>
+
+    <hr class="cover-rule" />
+
+    <div class="abstract-box">
+      <h2>Tóm tắt</h2>
+      <p>
+        Báo cáo Post-class đánh giá khả năng khái quát hóa và độ bền vững của mô hình đã khóa
+        <code>RandomForest (+Network)</code> (<code>fraud_model_v1</code>) cùng ngưỡng cố định
+        <code>&tau;* = 0,4066</code> trên tập kiểm định cuối cùng <code>B_transactions_Post_class.csv</code> (30 giao
+        dịch, 3 gian lận = 10,0%), tuân thủ nghiêm ngặt nguyên tắc không hiệu chỉnh lại ngưỡng. Kết quả cho thấy năng
+        lực xếp hạng vẫn đạt <code>PR-AUC = 1,0000</code> và <code>Recall@Top-10% = 1,0000</code>, nhưng tại ngưỡng khóa
+        <code>&tau;*</code>, Recall giảm từ 1,0000 xuống 0,6667 (<code>&Delta; = &minus;0,3333</code>) do 1 giao dịch
+        gian lận giá trị nhỏ (&le; 5 triệu VND, ban đêm, người nhận mới) rơi dưới ngưỡng quyết định. Phân tích dịch
+        chuyển phân phối (PSI và kiểm định KS) qua ba giai đoạn ghi nhận <code>pred_score</code> đạt
+        <code>PSI = 0,2473</code> (mức cần điều tra, tiệm cận ngưỡng tái huấn luyện 0,25). Cuối cùng, nhóm thiết lập
+        ngưỡng kích hoạt tái huấn luyện, cơ chế kiểm soát cập nhật/rollback và quy trình xử lý khiếu nại cảnh báo sai
+        <code>POL-FRAUD-APPEAL-v1.0</code>.
+      </p>
+    </div>
+
+    <div class="section-title-center">Thành viên và phân công</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="ctr" style="width: 6%;">STT</th>
+          <th style="width: 24%;">Họ và tên</th>
+          <th style="width: 15%;">MSSV</th>
+          <th style="width: 55%;">Phần phụ trách</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td>Nguyễn Công Thịnh</td><td>20262134M</td><td>Nhóm trưởng; kiểm soát giao thức holdout; tổng hợp báo cáo.</td></tr>
+        <tr><td class="ctr">2</td><td>Nguyễn Văn Nam</td><td>20262373M</td><td>Đánh giá hiệu năng Post-class và đối chiếu độ lệch với Validation.</td></tr>
+        <tr><td class="ctr">3</td><td>Nguyễn Đức Thắng</td><td>20261108M</td><td>Phân tích phân khúc theo thời điểm, người nhận mới và giá trị giao dịch.</td></tr>
+        <tr><td class="ctr">4</td><td>Phạm Hữu Ngân</td><td>20252041M</td><td>Đo lường dịch chuyển phân phối bằng PSI và kiểm định KS hai mẫu.</td></tr>
+        <tr><td class="ctr">5</td><td>Phạm Đàm Quân</td><td>20252609M</td><td>Thiết kế ngưỡng cảnh báo drift và cơ chế triển khai/rollback mô hình.</td></tr>
+        <tr><td class="ctr">6</td><td>Trần Minh Vương</td><td>20252023M</td><td>Xây dựng quy trình khiếu nại và khắc phục dương tính giả (FP).</td></tr>
+        <tr><td class="ctr">7</td><td>Từ Minh Tú</td><td>20252734M</td><td>Trực quan hóa biểu đồ, rà soát số liệu và định dạng báo cáo.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cover-footer">Hà Nội, 2026</div>
+  </section>
+
+  <h2 class="sec">1. Đánh giá trên tập Holdout và phân tích phân khúc</h2>
+  <div class="prompt-quote">
+    Đánh giá PR-AUC, Recall, Precision, số lượng cảnh báo và độ lệch so với kết quả validation trên tập Post-class (không
+    chọn lại ngưỡng). Phân tích hiệu năng theo các phân khúc giao dịch mà không đưa ra kết luận nhân quả.
+  </div>
+
+  <p>
+    Áp dụng trực tiếp mô hình <code>fraud_model_v1</code> và ngưỡng khóa <code>&tau;* = 0,4066</code> lên 30 giao dịch
+    của <code>B_transactions_Post_class.csv</code> (tỷ lệ gian lận 10,0%), Bảng 1 cho thấy mô hình giữ nguyên thứ hạng
+    tuyệt đối (PR-AUC = 1,0000, Recall@Top-10% = 1,0000, Precision = 1,0000 với 2 cảnh báo đều đúng). Tuy nhiên,
+    Recall giảm 33,33 điểm phần trăm (2 TP, 1 FN, 0 FP, 27 TN), làm phát sinh chi phí bỏ sót kỳ vọng 15.000.000 VND.
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 1:</strong> Đối chiếu hiệu năng giữa In-class Validation và Post-class Holdout tại <code>&tau;* = 0,4066</code>.</caption>
+    <thead>
+      <tr>
+        <th>Tập dữ liệu</th>
+        <th class="num">Số mẫu (Gian lận)</th>
+        <th class="num">PR-AUC</th>
+        <th class="num">Recall@10%</th>
+        <th class="num">Cảnh báo</th>
+        <th class="num">Precision</th>
+        <th class="num">Recall</th>
+        <th class="ctr">TP / FP / FN / TN</th>
+        <th class="num">Chi phí (VND)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>In-class Validation</td><td class="num">40 (4)</td><td class="num">1,0000</td><td class="num">1,0000</td>
+        <td class="num">4</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="ctr">4 / 0 / 0 / 36</td><td class="num">0</td>
+      </tr>
+      <tr>
+        <td>Post-class Holdout</td><td class="num">30 (3)</td><td class="num">1,0000</td><td class="num">1,0000</td>
+        <td class="num">2</td><td class="num">1,0000</td><td class="num">0,6667</td><td class="ctr">2 / 0 / 1 / 27</td><td class="num">15.000.000</td>
+      </tr>
+      <tr>
+        <td><strong>Độ lệch (&Delta;)</strong></td><td class="num">&ndash;</td><td class="num">0,0000</td><td class="num">0,0000</td>
+        <td class="num">&minus;2</td><td class="num">0,0000</td><td class="num"><strong>&minus;0,3333</strong></td><td class="ctr">+1 FN</td><td class="num">+15.000.000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Bảng 2 và Hình 1 phân rã hiệu năng theo các phân khúc quan sát được (lưu ý: đây là mô tả tương quan trên cỡ mẫu nhỏ,
+    <em>không phải kết luận nhân quả</em>). Ca gian lận bị bỏ sót duy nhất (FN = 1) thuộc nhóm giao dịch giá trị nhỏ
+    (<code>&le; 5M VND</code>), thực hiện ban đêm (<code>night_tx = 1</code>) tới người nhận mới
+    (<code>new_payee = 1</code>). Dù PR-AUC trong các phân khúc này vẫn đạt 1,0000 (xác suất vẫn cao hơn các giao dịch
+    hợp lệ cùng nhóm), điểm số tuyệt đối không vượt qua ngưỡng tĩnh <code>&tau;* = 0,4066</code> do mô hình gắn trọng số
+    lớn cho giá trị giao dịch cao.
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 2:</strong> Phân tích hiệu năng mô hình theo phân khúc trên tập Post-class (n = 30, phi nhân quả).</caption>
+    <thead>
+      <tr>
+        <th>Nhóm phân khúc</th>
+        <th>Giá trị</th>
+        <th class="num">Số GD (Gian lận)</th>
+        <th class="num">Cảnh báo</th>
+        <th class="num">Precision</th>
+        <th class="num">Recall</th>
+        <th class="num">PR-AUC</th>
+        <th class="ctr">TP / FP / FN / TN</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>night_tx</code></td><td>0 (Ban ngày)</td><td class="num">23 (2)</td><td class="num">2</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="ctr">2 / 0 / 0 / 21</td></tr>
+      <tr><td><code>night_tx</code></td><td>1 (Ban đêm)</td><td class="num">7 (1)</td><td class="num">0</td><td class="num">0,0000</td><td class="num">0,0000</td><td class="num">1,0000</td><td class="ctr">0 / 0 / 1 / 6</td></tr>
+      <tr><td><code>new_payee</code></td><td>0 (Người nhận cũ)</td><td class="num">26 (0)</td><td class="num">0</td><td class="num">0,0000</td><td class="num">0,0000</td><td class="num">0,0000</td><td class="ctr">0 / 0 / 0 / 26</td></tr>
+      <tr><td><code>new_payee</code></td><td>1 (Người nhận mới)</td><td class="num">4 (3)</td><td class="num">2</td><td class="num">1,0000</td><td class="num">0,6667</td><td class="num">1,0000</td><td class="ctr">2 / 0 / 1 / 1</td></tr>
+      <tr><td><code>amount_vnd</code></td><td>&le; 5M VND</td><td class="num">28 (1)</td><td class="num">0</td><td class="num">0,0000</td><td class="num">0,0000</td><td class="num">1,0000</td><td class="ctr">0 / 0 / 1 / 27</td></tr>
+      <tr><td><code>amount_vnd</code></td><td>&gt; 15M VND</td><td class="num">2 (2)</td><td class="num">2</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="ctr">2 / 0 / 0 / 0</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../outputs/figures/07_postclass_eval_and_segments.png" alt="Post-class Evaluation and Segments" />
+    <figcaption><strong>Hình 1:</strong> Đối chiếu In-class Validation vs. Post-class Holdout và hiệu năng theo phân khúc.</figcaption>
+  </figure>
+
+  <h2 class="sec">2. Giám sát dịch chuyển dữ liệu (Drift) và kiểm soát cập nhật</h2>
+  <div class="prompt-quote">
+    Mô phỏng drift bằng cách so sánh phân phối đặc trưng qua các giai đoạn thời gian; đề xuất ngưỡng kích hoạt điều
+    tra/tái huấn luyện và thiết lập kiểm soát cho việc cập nhật mô hình.
+  </div>
+
+  <p>
+    Nhóm sử dụng chỉ số ổn định quần thể (<strong>PSI</strong>) và kiểm định hai mẫu Kolmogorov–Smirnov
+    (<strong>KS-test</strong>) để đo lường dịch chuyển từ tập phát triển (Pre+In, n = 120) sang tập Post-class (n = 30).
+    Bảng 3 và Hình 2 cho thấy phân phối điểm dự đoán <code>pred_score</code> dịch chuyển rõ rệt
+    (<code>PSI = 0,2473</code>, trung bình giảm từ 0,1065 xuống 0,0605) cùng với <code>log_amount</code>
+    (<code>PSI = 0,1835</code>), rơi vào trạng thái <strong>INVESTIGATE</strong> và tiệm cận ngưỡng tái huấn luyện.
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 3:</strong> Kết quả đo lường dịch chuyển phân phối từ giai đoạn Phát triển (Pre+In) sang Post-class.</caption>
+    <thead>
+      <tr>
+        <th>Biến / Điểm số</th>
+        <th class="num">TB Dev (Pre+In)</th>
+        <th class="num">TB Post-class</th>
+        <th class="num">PSI</th>
+        <th class="num">KS Stat</th>
+        <th class="num">KS p-value</th>
+        <th class="ctr">Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>pred_score</code></td><td class="num">0,1065</td><td class="num">0,0605</td><td class="num"><strong>0,2473</strong></td><td class="num">0,2250</td><td class="num">0,1610</td><td class="ctr">INVESTIGATE</td></tr>
+      <tr><td><code>log_amount</code></td><td class="num">14,7262</td><td class="num">14,8137</td><td class="num">0,1835</td><td class="num">0,1833</td><td class="num">0,3703</td><td class="ctr">INVESTIGATE</td></tr>
+      <tr><td><code>risk_score</code> (tham chiếu)</td><td class="num">36,1617</td><td class="num">31,3267</td><td class="num">0,1547</td><td class="num">0,2167</td><td class="num">0,1930</td><td class="ctr">INVESTIGATE</td></tr>
+      <tr><td><code>tx_count_1h</code></td><td class="num">2,9333</td><td class="num">2,8000</td><td class="num">0,0270</td><td class="num">0,0667</td><td class="num">0,9998</td><td class="ctr">STABLE</td></tr>
+      <tr><td><code>new_payee</code></td><td class="num">0,3250</td><td class="num">0,1333</td><td class="num">0,0000</td><td class="num">0,1917</td><td class="num">0,3182</td><td class="ctr">STABLE</td></tr>
+      <tr><td><code>night_tx</code></td><td class="num">0,2250</td><td class="num">0,2333</td><td class="num">0,0000</td><td class="num">0,0083</td><td class="num">1,0000</td><td class="ctr">STABLE</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../outputs/figures/08_drift_psi_ks.png" alt="PSI Drift" />
+    <figcaption><strong>Hình 2:</strong> Chỉ số PSI của các đặc trưng và điểm số dự đoán giữa Dev (Pre+In) và Post-class.</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Ngưỡng kích hoạt điều tra (Investigate):</strong> Khi <code>PSI &ge; 0,10</code> hoặc <code>KS p-value &lt; 0,05</code> trên bất kỳ đặc trưng trọng yếu hoặc phân phối điểm số nào.</li>
+    <li><strong>Ngưỡng kích hoạt tái huấn luyện (Retrain):</strong> Khi <code>PSI &ge; 0,25</code>, hoặc <code>KS p-value &lt; 0,01</code>, hoặc Recall thực tế giảm quá 10 điểm phần trăm so với validation.</li>
+    <li><strong>Kiểm soát cập nhật &amp; Rollback:</strong> Mọi mô hình mới phải chạy song song (<em>shadow deployment</em>) tối thiểu 7 ngày, vượt qua cổng đối chứng PR-AUC so với mô hình đương nhiệm và luôn duy trì khả năng hoàn nguyên (<em>rollback</em>) tức thời về phiên bản <code>fraud_model_v1</code>.</li>
+  </ul>
+
+  <h2 class="sec">3. Quy trình xử lý khiếu nại và khắc phục cảnh báo sai</h2>
+  <div class="prompt-quote">
+    Xây dựng quy trình tiếp nhận khiếu nại/điều chỉnh cho khách hàng bị chặn nhầm, bao gồm đánh giá của con người, leo
+    thang xử lý và ghi nhận phiên bản chính sách hoặc mô hình đã áp dụng.
+  </div>
+
+  <table>
+    <caption><strong>Bảng 4:</strong> Quy trình chuẩn xử lý khiếu nại cảnh báo sai (<code>POL-FRAUD-APPEAL-v1.0</code>).</caption>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Bước</th>
+        <th style="width: 24%;">Bộ phận / SLA</th>
+        <th style="width: 58%;">Nội dung thực hiện &amp; Ghi nhận kiểm toán</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Tiếp nhận</td>
+        <td>Ứng dụng / Hotline 24/7<br />(Xác nhận &le; <strong>5 phút</strong>)</td>
+        <td>Khởi tạo mã hồ sơ gắn với <code>tx_id</code>, <code>model_version</code> (<code>fraud_model_v1</code>), ngưỡng <code>&tau;* = 0,4066</code>, xác suất <em>p</em> và mã chính sách <code>POL-FRAUD-APPEAL-v1.0</code>.</td>
+      </tr>
+      <tr>
+        <td>2. Thẩm định Tier-1</td>
+        <td>Điều tra viên Tier-1<br />(Xử lý &le; <strong>15 phút</strong>)</td>
+        <td>Xác minh danh tính ngoài luồng (OTP/sinh trắc học) và lịch sử người nhận; nếu xác nhận hợp lệ, giải tỏa giao dịch ngay và gắn nhãn <code>FP_CONFIRMED</code>.</td>
+      </tr>
+      <tr>
+        <td>3. Leo thang Tier-2</td>
+        <td>Chuyên viên Fraud Ops<br />(Xử lý &le; <strong>4 giờ</strong>)</td>
+        <td>Chuyển các khiếu nại giá trị lớn (&gt; 15 triệu VND) hoặc dấu hiệu bất thường phức tạp; đóng hồ sơ dứt điểm trong vòng 24 giờ.</td>
+      </tr>
+      <tr>
+        <td>4. Phản hồi nhãn</td>
+        <td>ML Ops &amp; Kiểm toán</td>
+        <td>Đưa nhãn <code>FP_CONFIRMED</code>/<code>FN</code> vào hàng đợi tái huấn luyện ngoại tuyến; không tự động đưa vào danh sách trắng (<em>whitelist</em>) nếu chưa có phê duyệt.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec">4. Hạn chế tổng thể và khuyến nghị triển khai</h2>
+  <p>
+    <strong>Hạn chế:</strong> (1) Cỡ mẫu nhỏ (120 giao dịch phát triển, 30 giao dịch holdout) khiến một sai số đơn lẻ tạo
+    ra biến động lớn trên Recall (&minus;33,33%); (2) Dữ liệu mô phỏng thiếu dấu thời gian thực nên đặc trưng mạng lưới
+    và vận tốc chỉ mang tính tĩnh theo lô; (3) Ngưỡng tĩnh <code>&tau;* = 0,4066</code> dễ bỏ sót gian lận giá trị nhỏ khi
+    phân phối điểm số dịch chuyển.
+  </p>
+  <p>
+    <strong>Khuyến nghị:</strong> (1) Bổ sung xác thực tăng cường (OTP step-up) cho phân khúc giao dịch nhỏ ban đêm tới
+    người nhận mới thay vì chỉ dựa vào ngưỡng chặn cứng; (2) Thu thập dữ liệu luồng theo cửa sổ trượt thời gian thực
+    cho đồ thị tài khoản; (3) Duy trì giám sát PSI hàng tuần và chuẩn bị chu kỳ tái huấn luyện khi
+    <code>pred_score</code> vượt ngưỡng <code>PSI = 0,25</code>.
+  </p>
+
+  <hr style="border: none; border-top: 1px solid var(--border); margin-top: 2rem;" />
+  <p style="font-size: 0.86rem; color: var(--muted);">
+    <strong>Ghi chú:</strong> Labwork Post-class được thực hiện bằng Python 3.14.6
+    (<code>scikit-learn 1.9.1</code>, <code>scipy 1.18.1</code>, <code>pandas 3.1.1</code>) với
+    <code>RANDOM_SEED = 42</code>, sử dụng nguyên trạng mô hình <code>fraud_model_v1</code> và ngưỡng
+    <code>&tau;* = 0,4066</code> đã khóa từ giai đoạn In-class.
+  </p>
+
+</body>
+
+</html>

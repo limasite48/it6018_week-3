@@ -1,0 +1,13 @@
+comparison,feature,ref_mean,cur_mean,psi,ks_stat,ks_p_value,status
+Pre_class -> In_class,log_amount,14.7318,14.7206,0.0236,0.1333,0.664751,STABLE
+Pre_class -> In_class,tx_count_1h,2.9333,2.9333,0.0083,0.0333,1.0,STABLE
+Pre_class -> In_class,night_tx,0.1667,0.2833,0.0,0.1167,0.813281,STABLE
+Pre_class -> In_class,new_payee,0.35,0.3,0.0,0.05,1.0,STABLE
+Pre_class -> In_class,risk_score,36.3017,36.0217,0.1892,0.1167,0.813281,INVESTIGATE
+Pre_class -> In_class,pred_score,0.0978,0.1152,0.0325,0.0667,0.999486,STABLE
+Dev (Pre+In) -> Post_class,log_amount,14.7262,14.8137,0.1835,0.1833,0.370345,INVESTIGATE
+Dev (Pre+In) -> Post_class,tx_count_1h,2.9333,2.8,0.027,0.0667,0.999827,STABLE
+Dev (Pre+In) -> Post_class,night_tx,0.225,0.2333,0.0,0.0083,1.0,STABLE
+Dev (Pre+In) -> Post_class,new_payee,0.325,0.1333,0.0,0.1917,0.318225,STABLE
+Dev (Pre+In) -> Post_class,risk_score,36.1617,31.3267,0.1547,0.2167,0.192973,INVESTIGATE
+Dev (Pre+In) -> Post_class,pred_score,0.1065,0.0605,0.2473,0.225,0.16098,INVESTIGATE

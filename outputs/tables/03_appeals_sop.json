@@ -1,0 +1,28 @@
+{
+  "policy_id": "POL-FRAUD-APPEAL-v1.0",
+  "model_version": "fraud_model_v1",
+  "locked_threshold_tau": 0.406638,
+  "intake_channels": [
+    "In-app Dispute Button",
+    "24/7 Hotline",
+    "Branch Support"
+  ],
+  "sla_targets": {
+    "acknowledgement_minutes": 5,
+    "tier1_human_review_minutes": 15,
+    "tier2_escalation_hours": 4,
+    "provisional_release_or_final_resolution_hours": 24
+  },
+  "workflow_steps": [
+    "1. Log customer appeal with tx_id, timestamp, model_version, tau*, risk_probability, and policy_id.",
+    "2. Tier-1 analyst verifies out-of-band customer identity (OTP/biometric) and recent payee history.",
+    "3. If confirmed legitimate (False Positive), release hold immediately and record FP_CONFIRMED label.",
+    "4. Escalate ambiguous/high-value (>15M VND) disputes to Tier-2 Fraud Ops within 4 hours.",
+    "5. Feed verified FP/FN labels back into offline retraining queue (never auto-whitelist without review)."
+  ],
+  "drift_governance": {
+    "investigate_trigger": "PSI >= 0.10 or KS p-value < 0.05",
+    "retrain_trigger": "PSI >= 0.25 or KS p-value < 0.01 or Validation/Holdout Recall drop > 0.10",
+    "update_controls": "Shadow deployment >= 7 days, champion-challenger PR-AUC gate, instant rollback to fraud_model_v1.joblib."
+  }
+}

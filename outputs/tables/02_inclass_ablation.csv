@@ -1,0 +1,14 @@
+tier,model,n_features,cv_pr_auc_mean,cv_pr_auc_std,cv_recall_top10_mean,cv_recall_top10_std,oof_pr_auc,oof_recall_top10
+Base,DummyPrior,4,0.1125,0.025,0.01,0.07,0.0828,0.0
+Base,LogisticRegression,4,1.0,0.0,1.0,0.0,1.0,0.8889
+Base,RandomForest,4,1.0,0.0,1.0,0.0,1.0,0.8889
+Base,LightGBM,4,0.9907,0.0476,0.98,0.098,1.0,0.8889
++TxFeatures,LogisticRegression,6,1.0,0.0,1.0,0.0,1.0,0.8889
++TxFeatures,RandomForest,6,1.0,0.0,1.0,0.0,1.0,0.8889
++TxFeatures,LightGBM,6,0.9907,0.0476,0.98,0.098,1.0,0.8889
++Network,LogisticRegression,12,0.9867,0.0452,0.96,0.1356,0.9889,0.8889
++Network,RandomForest,12,1.0,0.0,1.0,0.0,1.0,0.8889
++Network,LightGBM,12,0.9907,0.0476,0.98,0.098,1.0,0.8889
++RiskScore (Leakage Ref),LogisticRegression,13,0.975,0.0854,0.96,0.1356,0.9798,0.8889
++RiskScore (Leakage Ref),RandomForest,13,0.9833,0.0764,0.98,0.098,1.0,0.8889
++RiskScore (Leakage Ref),LightGBM,13,0.9823,0.0743,0.97,0.1187,1.0,0.8889

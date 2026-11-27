@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT6018 - In-class Chương 3 | Nhóm N08</title>
+  <style>
+    :root {
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --rule: #111827;
+      --bg-soft: #f9fafb;
+      --accent: #1e3a8a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Times New Roman", "Noto Serif", Georgia, serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      font-size: 15.5px;
+    }
+
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .cover { text-align: center; margin-bottom: 2.2rem; }
+    .cover .uni { font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em; text-transform: uppercase; }
+    .cover .school { font-weight: 700; font-size: 0.98rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .cover .course { font-size: 0.96rem; margin-bottom: 0.15rem; }
+    .cover h1 { font-size: 1.44rem; line-height: 1.32; margin: 1.2rem 0 0.7rem; text-transform: uppercase; font-weight: 700; }
+    .cover .group-info { font-size: 0.98rem; margin-bottom: 1.2rem; }
+    .cover-rule { border: none; border-top: 1.5px solid var(--rule); margin: 1rem 0 1.2rem; }
+
+    .abstract-box { text-align: justify; margin: 0 0.5rem 1.5rem; }
+    .abstract-box h2 { text-align: center; font-size: 1.08rem; margin: 0 0 0.5rem; border: none; }
+    .section-title-center { text-align: center; font-size: 1.08rem; font-weight: 700; margin: 1.4rem 0 0.6rem; }
+
+    .cover-footer {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2.sec { font-size: 1.22rem; margin-top: 2rem; margin-bottom: 0.4rem; color: var(--text); }
+    h3.subsec { font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.35rem; color: var(--text); }
+    .prompt-quote { font-style: italic; color: var(--muted); margin: 0.2rem 0 0.9rem 1.2rem; font-size: 0.94rem; }
+    p { text-align: justify; margin: 0.55rem 0; }
+
+    table { width: 100%; border-collapse: collapse; margin: 0.7rem 0 1.2rem; font-size: 0.9rem; }
+    caption { caption-side: top; font-size: 0.92rem; margin-bottom: 0.4rem; text-align: center; }
+    thead tr { border-top: 1.5px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    tbody tr:last-child { border-bottom: 1.5px solid var(--rule); }
+    th, td { padding: 0.38rem 0.5rem; text-align: left; vertical-align: top; }
+    th { font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.ctr, th.ctr { text-align: center; }
+    .nowrap { white-space: nowrap; }
+
+    table.compact { font-size: 0.84rem; }
+    table.compact th, table.compact td { padding: 0.35rem 0.38rem; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f3f4f6;
+      padding: 0.05rem 0.25rem;
+      border-radius: 3px;
+    }
+
+    figure { margin: 1.2rem 0; text-align: center; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--border); }
+    figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+
+    @media print {
+      body { padding: 0; max-width: 100%; }
+      .cover-footer { page-break-after: always; }
+      figure, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="running-header">
+    <span>IT6018 - In-class Chương 3</span>
+    <span>Nhóm N08</span>
+  </div>
+
+  <section class="cover">
+    <div class="uni">ĐẠI HỌC BÁCH KHOA HÀ NỘI</div>
+    <div class="school">TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG</div>
+    <div class="course">IT6018 - Công nghệ tài chính và kinh tế toàn cầu</div>
+    <div class="course">Báo cáo In-class - Chương 3: Ứng dụng Học máy trong lĩnh vực tài chính</div>
+
+    <h1>
+      PHÁT HIỆN GIAN LẬN GIAO DỊCH:<br />
+      MÔ HÌNH HÓA, CHỌN NGƯỠNG VẬN HÀNH VÀ TÍN HIỆU MẠNG LƯỚI
+    </h1>
+
+    <div class="group-info">
+      <strong>Nhóm N08 - Chủ đề B</strong><br />
+      Giảng viên: TS. Bùi Quốc Trung
+    </div>
+
+    <hr class="cover-rule" />
+
+    <div class="abstract-box">
+      <h2>Tóm tắt</h2>
+      <p>
+        Tiếp nối giai đoạn Pre-class, báo cáo In-class kết hợp hai tập dữ liệu <code>B_transactions_Pre_class.csv</code>
+        (60 dòng) và <code>B_transactions_In_class.csv</code> (60 dòng) thành tập phát triển 120 giao dịch (13 giao dịch
+        gian lận, tỷ lệ 10,83%), tách phân tầng 80 dòng huấn luyện và 40 dòng kiểm định (<code>RANDOM_SEED = 42</code>),
+        đồng thời cách ly hoàn toàn tập <code>B_transactions_Post_class.csv</code>. Nhóm thiết kế 2 nhóm đặc trưng bổ sung
+        không rò rỉ dữ liệu: đặc trưng hành vi giao dịch (<code>amount_per_tx_1h</code>, <code>night_x_new_payee</code>)
+        và đặc trưng đồ thị có hướng <code>src_account &rarr; dst_account</code> (bậc vào/ra, số đối tác duy nhất, tỷ lệ
+        gian lận lịch sử làm mịn Laplace và số luồng rủi ro cao) được tính nghiêm ngặt trên từng tập huấn luyện. Qua
+        nghiên cứu ablation trên kiểm định chéo lặp 5-fold &times; 10 và loại bỏ <code>risk_score</code> (nhằm tránh rò
+        rỉ thượng nguồn), mô hình <code>RandomForest (+Network)</code> được chọn và khóa cứng với ngưỡng vận hành
+        <code>&tau;* = 0,4066</code> theo ngân sách cảnh báo 10% hàng ngày, đạt PR-AUC = 1,0000, Precision = 1,0000 và
+        Recall = 1,0000 trên tập kiểm định (chi phí kỳ vọng 0 VND). Cuối cùng, nhóm đề xuất bộ chỉ số cam kết mức dịch
+        vụ (SLA) cho hệ thống chấm điểm thời gian thực và kiểm toán.
+      </p>
+    </div>
+
+    <div class="section-title-center">Thành viên và phân công</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="ctr" style="width: 6%;">STT</th>
+          <th style="width: 24%;">Họ và tên</th>
+          <th style="width: 15%;">MSSV</th>
+          <th style="width: 55%;">Phần phụ trách</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td>Nguyễn Công Thịnh</td><td>20262134M</td><td>Nhóm trưởng; thiết kế giao thức chống rò rỉ; tổng hợp báo cáo.</td></tr>
+        <tr><td class="ctr">2</td><td>Nguyễn Văn Nam</td><td>20262373M</td><td>Kỹ thuật đặc trưng giao dịch và phân tích ablation.</td></tr>
+        <tr><td class="ctr">3</td><td>Nguyễn Đức Thắng</td><td>20261108M</td><td>Xây dựng đặc trưng mạng lưới <code>networkx</code> và phân tích trung tâm đồ thị.</td></tr>
+        <tr><td class="ctr">4</td><td>Phạm Hữu Ngân</td><td>20252041M</td><td>Huấn luyện, đối sánh mô hình phân loại và hiệu chỉnh ngưỡng <code>&tau;*</code>.</td></tr>
+        <tr><td class="ctr">5</td><td>Phạm Đàm Quân</td><td>20252609M</td><td>Phân tích độ nhạy ngân sách cảnh báo và chi phí VND.</td></tr>
+        <tr><td class="ctr">6</td><td>Trần Minh Vương</td><td>20252023M</td><td>Đề xuất bộ SLA vận hành, thời gian giữ lệnh và nhật ký kiểm toán.</td></tr>
+        <tr><td class="ctr">7</td><td>Từ Minh Tú</td><td>20252734M</td><td>Trực quan hóa biểu đồ, rà soát số liệu và định dạng báo cáo.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cover-footer">Hà Nội, 2026</div>
+  </section>
+
+  <h2 class="sec">1. Dữ liệu phát triển và so sánh các bộ phân loại</h2>
+  <div class="prompt-quote">
+    Kết hợp Pre-class và In-class để phát triển; tách riêng một tập validation và không truy cập tập Post-class. Huấn
+    luyện ít nhất hai bộ phân loại; so sánh PR-AUC, Recall tại ngân sách điều tra cố định (Top 10%) và Precision/Recall
+    tại ngưỡng đề xuất.
+  </div>
+
+  <p>
+    Nhóm gộp <code>B_transactions_Pre_class.csv</code> (60 giao dịch, 6 gian lận) và
+    <code>B_transactions_In_class.csv</code> (60 giao dịch, 7 gian lận) thành 120 giao dịch duy nhất, sau đó chia phân
+    tầng thành <strong>80 giao dịch huấn luyện</strong> (9 gian lận, tỷ lệ 11,25%) và <strong>40 giao dịch kiểm
+      định</strong> (4 gian lận, tỷ lệ 10,00%). Dựa trên phát hiện ở giai đoạn Pre-class rằng <code>risk_score</code>
+    có đa cộng tuyến nghiêm trọng (VIF = 43,68) và nguy cơ rò rỉ thông tin từ hệ thống thượng nguồn, mô hình chính thức
+    <strong>loại bỏ <code>risk_score</code></strong> khỏi tập đặc trưng đầu vào.
+  </p>
+
+  <p>
+    Bảng 1 đối sánh 4 bộ phân loại trên tập kiểm định (n = 40) với tầng đặc trưng đầy đủ <code>+Network</code> (12 đặc
+    trưng) và ngưỡng <code>&tau;</code> hiệu chỉnh tại phân vị 90% của xác suất out-of-fold trên tập huấn luyện. Cả
+    <code>RandomForest</code> và <code>LightGBM</code> đều đạt PR-AUC = 1,0000 và Recall = 1,0000 (4 TP, 0 FP, 0 FN,
+    36 TN), vượt trội <code>LogisticRegression</code> (bỏ sót 1 giao dịch gian lận, gây thiệt hại 15.000.000 VND) và
+    baseline ngẫu nhiên <code>DummyPrior</code> (60.000.000 VND). Nhóm chọn và khóa cứng <strong><code>RandomForest
+        (+Network)</code></strong> với ngưỡng <strong><code>&tau;* = 0,4066</code></strong>.
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 1:</strong> So sánh các bộ phân loại trên tập Validation (n = 40, tỷ lệ gian lận 10,0%).</caption>
+    <thead>
+      <tr>
+        <th>Mô hình</th>
+        <th>Tập đặc trưng</th>
+        <th class="num">PR-AUC</th>
+        <th class="num">Recall@10%</th>
+        <th class="num">Ngưỡng &tau;</th>
+        <th class="num">Precision</th>
+        <th class="num">Recall</th>
+        <th class="ctr">TP / FP / FN / TN</th>
+        <th class="num">Chi phí (VND)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>DummyPrior</td><td>Base (4)</td><td class="num">0,1000</td><td class="num">0,2500</td><td class="num">0,1156</td>
+        <td class="num">0,0000</td><td class="num">0,0000</td><td class="ctr">0 / 0 / 4 / 36</td><td class="num">60.000.000</td>
+      </tr>
+      <tr>
+        <td>LogisticRegression</td><td>+Network (12)</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="num">0,5274</td>
+        <td class="num">1,0000</td><td class="num">0,7500</td><td class="ctr">3 / 0 / 1 / 36</td><td class="num">15.000.000</td>
+      </tr>
+      <tr>
+        <td><strong>RandomForest (Khóa)</strong></td><td><strong>+Network (12)</strong></td><td class="num"><strong>1,0000</strong></td><td class="num"><strong>1,0000</strong></td><td class="num"><strong>0,4066</strong></td>
+        <td class="num"><strong>1,0000</strong></td><td class="num"><strong>1,0000</strong></td><td class="ctr"><strong>4 / 0 / 0 / 36</strong></td><td class="num"><strong>0</strong></td>
+      </tr>
+      <tr>
+        <td>LightGBM</td><td>+Network (12)</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="num">0,2700</td>
+        <td class="num">1,0000</td><td class="num">1,0000</td><td class="ctr">4 / 0 / 0 / 36</td><td class="num">0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec">2. Chọn ngưỡng theo ngân sách cảnh báo hàng ngày</h2>
+  <div class="prompt-quote">
+    Chọn ngưỡng dựa trên giới hạn số lượng cảnh báo hàng ngày. Báo cáo ma trận nhầm lẫn, tải xử lý do dương tính giả
+    (FP) và số vụ gian lận ước tính bị bỏ sót (FN).
+  </div>
+
+  <p>
+    Với giả định năng lực điều tra viên xử lý tối đa <strong>10% tổng số giao dịch hàng ngày</strong> (tương ứng 4
+    cảnh báo trên 40 giao dịch kiểm định), ngưỡng <code>&tau;* = 0,4066</code> đạt cân bằng tối ưu: tạo ra đúng 4 cảnh
+    báo đều là gian lận thật (<strong>TP = 4, FP = 0, FN = 0, TN = 36</strong>), tải điều tra nhầm bằng 0% và không bỏ
+    sót trường hợp nào. Bảng 2 và Hình 1 phân tích độ nhạy khi nới rộng hoặc thu hẹp ngân sách cảnh báo từ 5% đến 20%.
+  </p>
+
+  <table>
+    <caption><strong>Bảng 2:</strong> Phân tích độ nhạy ngưỡng theo ngân sách cảnh báo trên tập Validation (n = 40).</caption>
+    <thead>
+      <tr>
+        <th class="num">Ngân sách (%)</th>
+        <th class="num">Ngưỡng &tau;</th>
+        <th class="num">Số cảnh báo</th>
+        <th class="num">Precision</th>
+        <th class="num">Recall</th>
+        <th class="ctr">TP / FP / FN / TN</th>
+        <th class="num">Tải FP (%)</th>
+        <th class="num">Chi phí kỳ vọng (VND)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">5%</td><td class="num">0,5741</td><td class="num">1</td><td class="num">1,0000</td><td class="num">0,2500</td><td class="ctr">1 / 0 / 3 / 36</td><td class="num">0,0%</td><td class="num">45.000.000</td></tr>
+      <tr><td class="num"><strong>10% (Chọn)</strong></td><td class="num"><strong>0,4066</strong></td><td class="num"><strong>4</strong></td><td class="num"><strong>1,0000</strong></td><td class="num"><strong>1,0000</strong></td><td class="ctr"><strong>4 / 0 / 0 / 36</strong></td><td class="num"><strong>0,0%</strong></td><td class="num"><strong>0</strong></td></tr>
+      <tr><td class="num">15%</td><td class="num">0,1113</td><td class="num">5</td><td class="num">0,8000</td><td class="num">1,0000</td><td class="ctr">4 / 1 / 0 / 35</td><td class="num">2,5%</td><td class="num">150.000</td></tr>
+      <tr><td class="num">20%</td><td class="num">0,0772</td><td class="num">6</td><td class="num">0,6667</td><td class="num">1,0000</td><td class="ctr">4 / 2 / 0 / 34</td><td class="num">5,0%</td><td class="num">300.000</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../outputs/figures/06_inclass_threshold_tradeoff.png" alt="Threshold Trade-off" />
+    <figcaption><strong>Hình 1:</strong> Đánh đổi giữa Precision, Recall và chi phí kỳ vọng (VND) theo ngân sách cảnh báo.</figcaption>
+  </figure>
+
+  <h2 class="sec">3. Kỹ thuật đặc trưng và nghiên cứu Ablation</h2>
+  <div class="prompt-quote">
+    Tạo ít nhất hai đặc trưng giao dịch hợp lệ; thực hiện nghiên cứu ablation để xác định đặc trưng nào tác động đến hiệu
+    năng. Không đưa nhãn, ID tương lai hoặc thông tin gây thiên lệch nhìn trước (look-ahead bias).
+  </div>
+
+  <p>
+    Từ 4 đặc trưng cơ sở (<code>Base</code>: <code>log_amount = log1p(amount_vnd)</code>, <code>night_tx</code>,
+    <code>new_payee</code>, <code>tx_count_1h</code>), nhóm bổ sung 2 đặc trưng giao dịch tính tức thời trên từng dòng
+    (không nhìn trước): (1) <code>amount_per_tx_1h = amount_vnd / max(tx_count_1h, 1)</code> đo giá trị bình quân mỗi
+    lần chuyển trong giờ, và (2) <code>night_x_new_payee = night_tx * new_payee</code> nắm bắt tương tác rủi ro chuyển
+    tiền ban đêm tới người nhận mới. Bảng 3 và Hình 2 tổng hợp kết quả kiểm định chéo lặp 5-fold &times; 10 (50 lần đánh
+    giá) trên tập huấn luyện 80 mẫu.
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 3:</strong> Kết quả nghiên cứu Ablation qua 4 tầng đặc trưng (Repeated Stratified 5-fold &times; 10 CV).</caption>
+    <thead>
+      <tr>
+        <th>Tầng đặc trưng</th>
+        <th>Mô hình</th>
+        <th class="num">Số ĐT</th>
+        <th class="num">CV PR-AUC (Mean &plusmn; SD)</th>
+        <th class="num">CV Recall@10% (Mean &plusmn; SD)</th>
+        <th class="num">OOF PR-AUC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Base</td><td>LogisticRegression</td><td class="num">4</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000</td></tr>
+      <tr><td>Base</td><td>RandomForest</td><td class="num">4</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000</td></tr>
+      <tr><td>+TxFeatures</td><td>LogisticRegression</td><td class="num">6</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000</td></tr>
+      <tr><td>+TxFeatures</td><td>RandomForest</td><td class="num">6</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000 &plusmn; 0,0000</td><td class="num">1,0000</td></tr>
+      <tr><td>+Network</td><td>LogisticRegression</td><td class="num">12</td><td class="num">0,9867 &plusmn; 0,0452</td><td class="num">0,9600 &plusmn; 0,1356</td><td class="num">0,9889</td></tr>
+      <tr><td><strong>+Network</strong></td><td><strong>RandomForest</strong></td><td class="num"><strong>12</strong></td><td class="num"><strong>1,0000 &plusmn; 0,0000</strong></td><td class="num"><strong>1,0000 &plusmn; 0,0000</strong></td><td class="num"><strong>1,0000</strong></td></tr>
+      <tr><td>+Network</td><td>LightGBM</td><td class="num">12</td><td class="num">0,9907 &plusmn; 0,0476</td><td class="num">0,9800 &plusmn; 0,0980</td><td class="num">1,0000</td></tr>
+      <tr><td>+RiskScore (Tham chiếu)</td><td>RandomForest</td><td class="num">13</td><td class="num">0,9833 &plusmn; 0,0764</td><td class="num">0,9800 &plusmn; 0,0980</td><td class="num">1,0000</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Nhận xét ablation: (1) Trên mẫu mô phỏng cỡ nhỏ, nhóm đặc trưng <code>Base</code> đã có khả năng phân tách rất cao;
+    (2) Khi thêm 6 đặc trưng mạng lưới (<code>+Network</code>), <code>RandomForest</code> duy trì độ ổn định tuyệt đối
+    (<code>1,0000 &plusmn; 0,0000</code>), trong khi <code>LogisticRegression</code> giảm nhẹ PR-AUC do đa cộng tuyến
+    giữa các biến bậc đồ thị; (3) Việc đưa <code>risk_score</code> vào không cải thiện thậm chí làm tăng phương sai CV
+    (<code>0,9833 &plusmn; 0,0764</code>), củng cố quyết định loại bỏ <code>risk_score</code> khỏi mô hình khóa.
+  </p>
+
+  <figure>
+    <img src="../outputs/figures/04_inclass_ablation_pr.png" alt="Ablation PR-AUC" />
+    <figcaption><strong>Hình 2:</strong> So sánh CV PR-AUC trung bình qua 4 tầng đặc trưng và 3 mô hình học máy.</figcaption>
+  </figure>
+
+  <h2 class="sec">4. Tín hiệu mạng lưới từ <code>src_account</code> đến <code>dst_account</code></h2>
+  <div class="prompt-quote">
+    Xây dựng bản tóm tắt mạng lưới gồm in-degree/out-degree, số lượng đối tác và luồng giao dịch rủi ro cao. Đánh giá
+    cải thiện Recall và lưu ý rằng nút trung tâm không mặc nhiên là bất hợp pháp.
+  </div>
+
+  <p>
+    Nhóm xây dựng đồ thị có hướng <code>src_account &rarr; dst_account</code> chỉ từ từng tập huấn luyện (tránh rò rỉ
+    nhãn và cấu trúc tập validation) để trích xuất 6 đặc trưng: <code>src_out_degree</code>, <code>dst_in_degree</code>,
+    <code>src_unique_counterparties</code>, <code>dst_unique_counterparties</code>, <code>dst_hist_fraud_rate</code>
+    (làm mịn Laplace với hệ số 5,0 về tỷ lệ nền của tập train; tài khoản mới nhận giá trị nền) và
+    <code>high_risk_flow_count</code>. Trên tập validation (40 mẫu), <code>RandomForest (+Network)</code> đạt Recall =
+    1,0000 (4/4 ca), trong đó các tín hiệu đồ thị giúp nhận diện các tài khoản đích từng nhận luồng gian lận như
+    <code>AC27</code> (2 luồng gian lận vào) và <code>AC28</code> (1 ra, 1 vào).
+  </p>
+
+  <p>
+    <strong>Cảnh báo diễn giải:</strong> Độ trung tâm cao trong mạng lưới thanh toán <strong>không đồng nghĩa với hành vi
+      bất hợp pháp</strong>. Bằng chứng từ Bảng 4 cho thấy các tài khoản trung tâm như <code>AC17</code> (7 giao dịch, 4
+    đối tác vào, 3 đối tác ra) và <code>AC09</code> (6 giao dịch) hoàn toàn có <code>0</code> luồng gian lận, phản ánh
+    vai trò tài khoản nhận thanh toán/trung gian hợp pháp.
+  </p>
+
+  <table class="compact">
+    <caption><strong>Bảng 4:</strong> Tóm tắt mạng lưới tài khoản nổi bật trên tập huấn luyện (n = 80).</caption>
+    <thead>
+      <tr>
+        <th>Tài khoản</th>
+        <th class="num">Out-tx</th>
+        <th class="num">In-tx</th>
+        <th class="num">Tổng tx</th>
+        <th class="num">Đối tác ra</th>
+        <th class="num">Đối tác vào</th>
+        <th class="num">Luồng gian lận ra</th>
+        <th class="num">Luồng gian lận vào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>AC01</td><td class="num">4</td><td class="num">4</td><td class="num">8</td><td class="num">3</td><td class="num">4</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>AC28</td><td class="num">4</td><td class="num">4</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td class="num">1</td><td class="num">1</td></tr>
+      <tr><td>AC17</td><td class="num">3</td><td class="num">4</td><td class="num">7</td><td class="num">3</td><td class="num">4</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>AC27</td><td class="num">4</td><td class="num">3</td><td class="num">7</td><td class="num">4</td><td class="num">3</td><td class="num">0</td><td class="num">2</td></tr>
+      <tr><td>AC09</td><td class="num">1</td><td class="num">5</td><td class="num">6</td><td class="num">1</td><td class="num">4</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../outputs/figures/05_inclass_network_graph.png" alt="Training Payment Network" />
+    <figcaption><strong>Hình 3:</strong> Đồ thị giao dịch có hướng trên tập huấn luyện (đỏ = nút/luồng liên quan gian lận).</figcaption>
+  </figure>
+
+  <h2 class="sec">5. Đề xuất cam kết mức dịch vụ (SLA) vận hành</h2>
+  <div class="prompt-quote">
+    Đề xuất các SLA về độ trễ chấm điểm, xử lý giao dịch bị tạm giữ, phản hồi từ điều tra viên và nhật ký kiểm toán.
+  </div>
+
+  <table>
+    <caption><strong>Bảng 5:</strong> Bộ SLA đề xuất cho hệ thống phát hiện gian lận tại ngưỡng <code>&tau;* = 0,4066</code>.</caption>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Hạng mục SLA</th>
+        <th style="width: 24%;">Chỉ tiêu cam kết</th>
+        <th style="width: 48%;">Cơ chế thực thi &amp; kiểm soát</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Độ trễ chấm điểm (Latency)</td>
+        <td><code>p95 &le; 80 ms</code>; <code>p99 &le; 150 ms</code></td>
+        <td>Tính trước đặc trưng đồ thị bất đồng bộ (near-real-time cache) để tránh nghẽn luồng thanh toán.</td>
+      </tr>
+      <tr>
+        <td>Giao dịch tạm giữ (Held Tx)</td>
+        <td>Tối đa <strong>15 phút</strong></td>
+        <td>Nếu điều tra viên chưa phản hồi sau 15 phút, tự động kích hoạt xác thực OTP/sinh trắc học hoặc giải tỏa có giám sát.</td>
+      </tr>
+      <tr>
+        <td>Phản hồi điều tra viên</td>
+        <td>Tier-1: <strong>&le; 10 phút</strong><br />Tier-2: <strong>&le; 4 giờ</strong></td>
+        <td>Ưu tiên hàng đợi theo điểm xác suất <em>p</em> và giá trị giao dịch; giữ tải cảnh báo ở mức Top 10% mỗi ngày.</td>
+      </tr>
+      <tr>
+        <td>Nhật ký kiểm toán (Audit Log)</td>
+        <td>Lưu trữ bất biến <strong>7 năm</strong></td>
+        <td>Ghi nhận đủ: <code>tx_id</code>, <code>timestamp_utc</code>, <code>model_version</code>, <code>&tau;*</code>, <code>risk_probability</code>, <code>decision_tier</code>, <code>policy_id</code>, <code>analyst_id</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr style="border: none; border-top: 1px solid var(--border); margin-top: 2rem;" />
+  <p style="font-size: 0.86rem; color: var(--muted);">
+    <strong>Ghi chú:</strong> Labwork In-class được thực hiện bằng Python 3.14.6
+    (<code>scikit-learn 1.9.1</code>, <code>lightgbm 4.7.0</code>, <code>networkx 3.7</code>, <code>pandas 3.1.1</code>)
+    với <code>RANDOM_SEED = 42</code>. Mô hình <code>fraud_model_v1</code> và ngưỡng <code>&tau;* = 0,4066</code>
+    được khóa trước khi mở tập Post-class.
+  </p>
+
+</body>
+
+</html>

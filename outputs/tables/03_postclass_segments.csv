@@ -1,0 +1,7 @@
+segment_type,segment_value,n_tx,fraud_count,fraud_rate,alerts,tp,fp,fn,tn,precision,recall,pr_auc
+night_tx,0 (Day),23,2,0.087,2,2,0,0,21,1.0,1.0,1.0
+night_tx,1 (Night),7,1,0.1429,0,0,0,1,6,0.0,0.0,1.0
+new_payee,0 (Existing),26,0,0.0,0,0,0,0,26,0.0,0.0,0.0
+new_payee,1 (New Payee),4,3,0.75,2,2,0,1,1,1.0,0.6667,1.0
+amount_bucket,<=5M VND,28,1,0.0357,0,0,0,1,27,0.0,0.0,1.0
+amount_bucket,>15M VND,2,2,1.0,2,2,0,0,0,1.0,1.0,1.0
